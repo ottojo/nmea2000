@@ -5,7 +5,7 @@ use defmt::{debug, warn};
 use embassy_futures::select::{select, Either};
 use embassy_sync::{
     blocking_mutex::raw::CriticalSectionRawMutex,
-    zerocopy_channel::{Channel, Receiver, Sender},
+    zerocopy_channel::{Receiver, Sender},
 };
 use embassy_time::{Duration, Timer};
 use embedded_can::Frame;
@@ -20,6 +20,12 @@ use crate::{
 mod async_can;
 
 pub use async_can::AsyncCan;
+
+
+#[cfg(feature = "socketcan")]
+pub use socketcan;
+
+pub use embassy_sync::zerocopy_channel::Channel;
 
 pub const ADDRESS_CLAIM_TIMEOUT: Duration = Duration::from_millis(250);
 pub const MIN_SRC: u8 = 1;

@@ -25,3 +25,19 @@ where
         (*self).receive().await
     }
 }
+
+
+#[cfg(feature = "socketcan")]
+impl AsyncCan for socketcan::async_io::CanSocket {
+    type Error = socketcan::IoError;
+
+    type Frame = socketcan::CanFrame;
+
+    async fn send(&mut self, frame: Self::Frame) -> Result<(), Self::Error> {
+        self.write_frame(&frame).await
+    }
+
+    async fn receive(&mut self) -> Result<Self::Frame, Self::Error> {
+        self.read_frame().await
+    }
+}
